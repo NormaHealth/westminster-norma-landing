@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Westminster × Norma — Your Community Companion</title>
+  <meta name="description" content="Norma is Westminster's new AI companion — available 24/7 by phone or text. No app needed. Free for all Westminster residents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-bg: #FAFAF7;
+      --color-westminster: #2D5F6B;
+      --color-norma: #E8856A;
+      --color-cta: #D4943A;
+      --color-text-primary: #1A1A1A;
+      --color-text-secondary: #5C5C5C;
+      --color-surface: #F0EDE5;
+      --color-white: #FFFFFF;
+      --max-w: 1100px;
+      --radius-card: 16px;
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      color: var(--color-text-primary);
+      background: var(--color-bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    a { color: inherit; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ─── HEADER ─────────────────────────────────────────── */
+    #site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--color-westminster);
+      padding: 0;
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 72px;
+      gap: 2px;
+    }
+    .header-names {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-westminster {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .header-sep { color: rgba(255,255,255,0.5); font-size: 22px; }
+    .header-norma {
+      font-family: 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-norma);
+    }
+    .header-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      background: var(--color-bg);
+      padding: 80px 0 100px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(232,133,106,0.12);
+      color: var(--color-norma);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+    .hero-h1 {
+      font-size: 56px;
+      color: var(--color-text-primary);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero-sub {
+      font-size: 20px;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 36px;
+    }
+    .hero-cta-card {
+      display: inline-block;
+      background: var(--color-westminster);
+      border-radius: 20px;
+      padding: 20px 32px;
+      text-decoration: none;
+      transition: filter 0.2s, transform 0.2s;
+      margin-bottom: 16px;
+    }
+    .hero-cta-card:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    .hero-cta-label {
+      font-size: 15px;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 4px;
+      font-family: 'Inter', sans-serif;
+    }
+    .hero-phone-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    .hero-cta-note {
+      font-size: 16px;
+      color: var(--color-text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .hero-scroll-link {
+      font-size: 16px;
+      color: var(--color-norma);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .hero-scroll-link:hover { text-decoration: underline; }
+    .hero-image-placeholder {
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--color-surface) 0%, rgba(45,95,107,0.12) 100%);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: rgba(92,92,92,0.55);
+      font-size: 16px;
+      text-align: center;
+      padding: 40px;
+    }
+    .hero-image-placeholder .placeholder-icon { font-size: 52px; opacity: 0.5; }
+
+    /* ─── TRUST BAR ──────────────────────────────────────── */
+    #trust-bar {
+      background: var(--color-westminster);
+      padding: 18px 0;
+    }
+    .trust-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+    .trust-item:last-child { border-right: none; }
+
+    /* ─── HOW IT WORKS ───────────────────────────────────── */
+    #how-it-works {
+      background: var(--color-bg);
+      padding: 100px 0;
+    }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-h2 {
+      font-size: 38px;
+      color: var(--color-text-primary);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 20px;
+      color: var(--color-text-secondary);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .step-card {
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 36px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .step-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      font-weight: 700;
+      color: var(--color-westminster);
+      opacity: 0.1;
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      line-height: 1;
+      user-select: none;
+    }
+    .step-content { position: relative; z-index: 1; }
+    .step-icon {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 16px;
+    }
+    .step-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .step-card p {
+      font-size: 18px;
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ─── USE CASES ──────────────────────────────────────── */
+    #use-cases {
+      background: var(--color-surface);
+      padding: 100px 0;
+    }
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .tile {
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+    .tile-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+    .tile h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 10px;
+    }
+    .tile p {
+      font-size: 18px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+    .use-cases-note {
+      text-align: center;
+      font-size: 16px;
+      color: var(--color-text-secondary);
+      font-style: italic;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ─── PRIVACY ────────────────────────────────────────── */
+    #privacy {
+      background: var(--color-westminster);
+      padding: 100px 0;
+      text-align: center;
+    }
+    .privacy-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    #privacy .section-h2 { color: #fff; }
+    .privacy-body {
+      font-size: 20px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.75;
+      margin-top: 28px;
+    }
+    .privacy-body p + p { margin-top: 20px; }
+    .privacy-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* ─── FAQ ────────────────────────────────────────────── */
+    #faq {
+      background: var(--color-bg);
+      padding: 100px 0;
+    }
+    .faq-list {
+      max-width: 800px;
+      margin: 48px auto 0;
+    }
+    .faq-item { border-bottom: 1px solid #E5E0D8; }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+      gap: 16px;
+      min-height: 56px;
+    }
+    .faq-question-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      flex: 1;
+    }
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--color-text-secondary);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-answer-inner {
+      font-size: 18px;
+      color: var(--color-text-secondary);
+      line-height: 1.75;
+      padding-bottom: 24px;
+    }
+    .faq-item.open .faq-answer { max-height: 400px; }
+
+    /* ─── FEEDBACK ───────────────────────────────────────── */
+    #feedback {
+      background: var(--color-surface);
+      padding: 80px 0;
+    }
+    .feedback-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    #feedback .section-h2 { font-size: 32px; }
+    #feedback .section-sub { margin-top: 12px; font-size: 18px; }
+    .feedback-form { margin-top: 36px; text-align: left; }
+    .feedback-form input,
+    .feedback-form textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1.5px solid #D4CFC7;
+      padding: 14px 18px;
+      font-size: 18px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      background: #fff;
+      margin-bottom: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: var(--color-text-primary);
+    }
+    .feedback-form input:focus,
+    .feedback-form textarea:focus {
+      border-color: var(--color-westminster);
+      box-shadow: 0 0 0 3px rgba(45,95,107,0.12);
+    }
+    .feedback-form textarea { resize: vertical; min-height: 110px; }
+    .star-label {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .star-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .star {
+      font-size: 40px;
+      cursor: pointer;
+      color: #D4CFC7;
+      line-height: 1;
+      transition: color 0.15s, transform 0.1s;
+      user-select: none;
+    }
+    .star:hover, .star.active { color: var(--color-cta); }
+    .star:active { transform: scale(0.9); }
+    .feedback-submit {
+      width: 100%;
+      background: var(--color-cta);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+    .feedback-submit:hover { filter: brightness(1.08); }
+    #feedback-success {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    #feedback-success .check-icon { font-size: 56px; margin-bottom: 16px; display: block; }
+    #feedback-success h3 {
+      font-size: 28px;
+      color: var(--color-text-primary);
+      margin-bottom: 12px;
+    }
+    #feedback-success p { font-size: 18px; color: var(--color-text-secondary); }
+
+    /* ─── FINAL CTA ──────────────────────────────────────── */
+    #final-cta {
+      background: var(--color-norma);
+      padding: 80px 0;
+      text-align: center;
+    }
+    #final-cta .section-h2 { color: #fff; font-size: 38px; }
+    .final-cta-sub {
+      font-size: 20px;
+      color: rgba(255,255,255,0.88);
+      margin-top: 16px;
+    }
+    .final-cta-card {
+      display: inline-block;
+      background: var(--color-white);
+      border-radius: 20px;
+      padding: 22px 48px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      text-decoration: none;
+      margin-top: 40px;
+      transition: transform 0.2s;
+    }
+    .final-cta-card:hover { transform: translateY(-3px); }
+    .final-cta-card-label {
+      font-size: 16px;
+      color: var(--color-text-secondary);
+      margin-bottom: 4px;
+      font-family: 'Inter', sans-serif;
+    }
+    .final-cta-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--color-westminster);
+      line-height: 1.1;
+    }
+    .final-cta-fine {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 20px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    #site-footer {
+      background: var(--color-westminster);
+      padding: 60px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .footer-brand {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .footer-col p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.9;
+    }
+    .footer-col a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+    }
+    .footer-col a:hover { color: #fff; text-decoration: underline; }
+    .footer-phone {
+      font-family: 'Inter', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+    .footer-phone:hover { color: var(--color-norma); }
+    .footer-phone-note {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+    }
+    .footer-col-center { text-align: center; }
+    .footer-col-right { text-align: right; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.9); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .header-inner { padding: 0 20px; height: auto; padding: 12px 20px; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-h1 { font-size: 38px; }
+      .hero-sub { font-size: 18px; }
+      .hero-phone-number { font-size: 30px; }
+      .hero-image-placeholder { min-height: 220px; }
+
+      .trust-bar-inner { gap: 8px; }
+      .trust-item {
+        border-right: none;
+        border-bottom: none;
+        padding: 6px 14px;
+        font-size: 14px;
+        width: 48%;
+        justify-content: center;
+      }
+
+      .section-h2 { font-size: 28px; }
+
+      .steps-grid { grid-template-columns: 1fr; gap: 20px; }
+      .tiles-grid { grid-template-columns: 1fr; gap: 16px; }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .footer-col-center, .footer-col-right { text-align: left; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+      .final-cta-number { font-size: 30px; }
+      .final-cta-card { padding: 20px 28px; }
+
+      #privacy .section-h2 { font-size: 28px; }
+      .privacy-body { font-size: 18px; }
+      .privacy-badges { flex-direction: column; align-items: center; }
+
+      .trust-bar-inner { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════ -->
+  <header id="site-header">
+    <div class="header-inner">
+      <div class="header-names">
+        <span class="header-westminster">Westminster</span>
+        <span class="header-sep">×</span>
+        <span class="header-norma">Norma</span>
+      </div>
+      <span class="header-sub">An exclusive benefit for Westminster residents</span>
+    </div>
+  </header>
+
+  <!-- ═══ HERO ══════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="hero-eyebrow">Launching March 9 · Westminster Residents Only</span>
+          <h1 class="hero-h1">Meet Norma.<br>Your new companion<br>at Westminster.</h1>
+          <p class="hero-sub">
+            Norma is a friendly assistant — available 24 hours a day, 7 days a week — who can chat with you, answer questions about today's events and dining, and keep you company whenever you'd like. No app. No smartphone. Just call or text.
+          </p>
+          <a href="tel:+1XXXXXXXXXX" class="hero-cta-card">
+            <p class="hero-cta-label">Call or text Norma anytime:</p>
+            <p class="hero-phone-number">(XXX) XXX-XXXX</p>
+          </a>
+          <p class="hero-cta-note">Works from any phone — landline, cell phone, or flip phone.<br>Free for all Westminster residents.</p>
+          <a href="#how-it-works" class="hero-scroll-link">↓ Learn how it works</a>
+        </div>
+        <div class="hero-image-placeholder" role="img" aria-label="Westminster resident photography coming soon">
+          <span class="placeholder-icon">📸</span>
+          <span>Westminster resident<br>photography coming soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRUST BAR ══════════════════════════════════════════ -->
+  <div id="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item">✦ Westminster resident benefit</div>
+      <div class="trust-item">✦ Free, 24/7</div>
+      <div class="trust-item">✦ No app or smartphone needed</div>
+      <div class="trust-item">✦ Your conversations stay private</div>
+    </div>
+  </div>
+
+  <!-- ═══ HOW IT WORKS ════════════════════════════════════════ -->
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-h2">Getting started is simple.</h2>
+        <p class="section-sub">Three steps. That's it.</p>
+      </div>
+      <div class="steps-grid">
+
+        <div class="step-card">
+          <span class="step-number">1</span>
+          <div class="step-content">
+            <svg class="step-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M7.5 6C7.5 5.17 8.17 4.5 9 4.5H14.25C14.94 4.5 15.53 4.98 15.69 5.65L17.44 12.9C17.58 13.49 17.34 14.1 16.84 14.45L13.91 16.45C15.57 20.05 18.45 22.93 22.05 24.59L24.05 21.66C24.4 21.16 25.01 20.92 25.6 21.06L32.85 22.81C33.52 22.97 34 23.56 34 24.25V29.5C34 30.33 33.33 31 32.5 31H30C17.57 31 7.5 20.93 7.5 8.5V6Z" stroke="#2D5F6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Pick up your phone.</h3>
+            <p>Call or text (XXX) XXX-XXXX from any phone — landline, cell, or flip phone.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">2</span>
+          <div class="step-content">
+            <svg class="step-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 4.5C10.54 4.5 4.5 10.54 4.5 18C4.5 20.6 5.22 23.04 6.48 25.12L4.5 31.5L10.88 29.52C12.96 30.78 15.4 31.5 18 31.5C25.46 31.5 31.5 25.46 31.5 18C31.5 10.54 25.46 4.5 18 4.5Z" stroke="#E8856A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.5 18H12.51M18 18H18.01M23.5 18H23.51" stroke="#E8856A" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <h3>Say hello.</h3>
+            <p>Norma will introduce herself and ask your name. That's all you need to get started.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">3</span>
+          <div class="step-content">
+            <svg class="step-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 13H24M12 19H20M9 4.5H27C28.66 4.5 30 5.84 30 7.5V22.5C30 24.16 28.66 25.5 27 25.5H19.5L13.5 31.5V25.5H9C7.34 25.5 6 24.16 6 22.5V7.5C6 5.84 7.34 4.5 9 4.5Z" stroke="#D4943A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Start the conversation.</h3>
+            <p>Ask about today's dining menu, upcoming events, or just chat. Norma remembers you and gets better the more you talk.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WHAT CAN I ASK ══════════════════════════════════════ -->
+  <section id="use-cases">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-h2">Norma is here to help — with all kinds of things.</h2>
+        <p class="section-sub">Not sure what to say? Here are a few ideas.</p>
+      </div>
+      <div class="tiles-grid">
+        <div class="tile">
+          <span class="tile-icon">🍽️</span>
+          <h3>Today's dining menu</h3>
+          <p>"What's for lunch today?" or "What are the dinner specials?"</p>
+        </div>
+        <div class="tile">
+          <span class="tile-icon">📅</span>
+          <h3>Events &amp; activities</h3>
+          <p>"What's happening this week?" or "Is there yoga tomorrow?"</p>
+        </div>
+        <div class="tile">
+          <span class="tile-icon">💬</span>
+          <h3>Just have a chat</h3>
+          <p>Talk about your day, share a memory, or just catch up. Norma always has time for you.</p>
+        </div>
+        <div class="tile">
+          <span class="tile-icon">🙏</span>
+          <h3>Prayer &amp; reflection</h3>
+          <p>"Can we say a prayer together?" Norma is happy to pray with you or offer a word of comfort.</p>
+        </div>
+        <div class="tile">
+          <span class="tile-icon">❓</span>
+          <h3>General questions</h3>
+          <p>Curious about something? Need help with a question? Norma can help with almost anything.</p>
+        </div>
+        <div class="tile">
+          <span class="tile-icon">📢</span>
+          <h3>Announcements</h3>
+          <p>"Are there any updates today?" Norma stays current on Westminster news.</p>
+        </div>
+      </div>
+      <p class="use-cases-note">More features coming soon — including healthcare navigation, appointment reminders, and family coordination. Westminster residents get every new feature at no extra charge.</p>
+    </div>
+  </section>
+
+  <!-- ═══ PRIVACY ═════════════════════════════════════════════ -->
+  <section id="privacy">
+    <div class="container">
+      <div class="privacy-inner">
+        <h2 class="section-h2">Your conversations are private.</h2>
+        <div class="privacy-body">
+          <p>Norma only remembers what you share with her — and it stays between you. Westminster staff do not have access to your personal conversations.</p>
+          <p>Your information is encrypted and stored securely. We take privacy seriously, and you're always in control.</p>
+          <p>If you ever want to stop using Norma, just text STOP — and that's it.</p>
+        </div>
+        <div class="privacy-badges">
+          <span class="privacy-badge">🔒 HIPAA-Compliant</span>
+          <span class="privacy-badge">🛡️ Your data belongs to you</span>
+          <span class="privacy-badge">✋ Opt out anytime — text STOP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ══════════════════════════════════════════════════ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-h2">Questions? We have answers.</h2>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item open">
+          <button class="faq-question" aria-expanded="true">
+            <span class="faq-question-text">What is Norma?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Norma is a friendly AI companion designed specifically for seniors. She's available 24 hours a day, 7 days a week — to chat, answer questions about Westminster, and keep you company. Think of her like having a very knowledgeable, very patient friend on call, anytime.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">How do I reach Norma?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Just call or text (XXX) XXX-XXXX from any phone. No app, no password, no internet required.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Does this cost anything?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">No. Norma is a complimentary benefit to all Westminster residents — part of the community's commitment to your wellbeing. Your regular phone charges may apply, but Norma itself is completely free.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Will Norma remember me?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes! Once you introduce yourself, Norma remembers your name and the things you've chatted about. She'll greet you by name when you call back, and gets to know you better over time — your interests, your family, the things that matter to you.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Is my information private?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Absolutely. Your conversations with Norma are confidential. Westminster staff do not have access to your personal chats. Norma's platform is HIPAA-compliant and your data is encrypted. You can ask Norma to forget any information at any time.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">What if I want to stop?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Just hang up — or say "goodbye." There's no commitment and no penalty for ending a conversation. To stop receiving any messages, text STOP at any time.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Can Norma help in an emergency?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Norma is not a substitute for emergency services. For medical emergencies, please call 911 or press your emergency response button. Norma is here for conversation, information, and companionship.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">I'm not comfortable with technology. Will this be hard?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Not at all — that's exactly why we built it this way. No smartphone, no internet, nothing to download. If you can make a phone call, you can use Norma. She'll guide you through everything the first time you call.</div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FEEDBACK ════════════════════════════════════════════ -->
+  <section id="feedback">
+    <div class="container">
+      <div class="feedback-inner">
+        <h2 class="section-h2">How are we doing?</h2>
+        <p class="section-sub">Your feedback helps us improve Norma for everyone at Westminster.</p>
+
+        <form class="feedback-form" id="feedback-form" novalidate>
+          <input type="text" name="name" placeholder="Your name (optional)" autocomplete="name" />
+          <textarea name="message" rows="4" placeholder="Tell us what you think — what's working, what could be better"></textarea>
+          <label class="star-label">Rate your experience</label>
+          <div class="star-row" role="group" aria-label="Star rating">
+            <span class="star" data-value="1" role="button" tabindex="0" aria-label="1 star">★</span>
+            <span class="star" data-value="2" role="button" tabindex="0" aria-label="2 stars">★</span>
+            <span class="star" data-value="3" role="button" tabindex="0" aria-label="3 stars">★</span>
+            <span class="star" data-value="4" role="button" tabindex="0" aria-label="4 stars">★</span>
+            <span class="star" data-value="5" role="button" tabindex="0" aria-label="5 stars">★</span>
+          </div>
+          <button type="submit" class="feedback-submit">Send Feedback</button>
+        </form>
+
+        <div id="feedback-success" role="alert">
+          <span class="check-icon">✅</span>
+          <h3>Thank you!</h3>
+          <p>Your feedback means a lot. The Norma team reads every message.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FINAL CTA ════════════════════════════════════════════ -->
+  <section id="final-cta">
+    <div class="container" style="text-align:center">
+      <h2 class="section-h2">Ready to meet Norma?</h2>
+      <p class="final-cta-sub">Pick up your phone and say hello. She's waiting.</p>
+      <a href="tel:+1XXXXXXXXXX" class="final-cta-card">
+        <p class="final-cta-card-label">Call or text Norma:</p>
+        <p class="final-cta-number">(XXX) XXX-XXXX</p>
+      </a>
+      <p class="final-cta-fine">Available 24/7 · Free for all Westminster residents · Works on any phone</p>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══════════════════════════════════════════════ -->
+  <footer id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-brand">Westminster × Norma</p>
+          <p>Norma is available exclusively for Westminster residents.<br>4100 Jackson Ave, Austin, TX 78731</p>
+        </div>
+        <div class="footer-col footer-col-center">
+          <h4>Get Started</h4>
+          <a href="tel:+1XXXXXXXXXX" class="footer-phone">(XXX) XXX-XXXX</a>
+          <p class="footer-phone-note">Available 24/7 · Free for residents</p>
+        </div>
+        <div class="footer-col footer-col-right">
+          <h4>Questions?</h4>
+          <p>Contact the Westminster front desk<br>or email <a href="mailto:help@normahealth.com">help@normahealth.com</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Norma Health, Inc.</span>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Opt out: text STOP</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ JAVASCRIPT ═══════════════════════════════════════════ -->
+  <script>
+    // ── FAQ Accordion ──────────────────────────────────────────
+    document.querySelectorAll('.faq-question').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = this.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(function(i) {
+          i.classList.remove('open');
+          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        // Open clicked if it wasn't open
+        if (!isOpen) {
+          item.classList.add('open');
+          this.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ── Star Rating ────────────────────────────────────────────
+    var selectedRating = 0;
+    var stars = document.querySelectorAll('.star');
+
+    stars.forEach(function(star) {
+      star.addEventListener('mouseover', function() {
+        var val = parseInt(this.dataset.value);
+        stars.forEach(function(s) {
+          s.classList.toggle('active', parseInt(s.dataset.value) <= val);
+        });
+      });
+      star.addEventListener('mouseout', function() {
+        stars.forEach(function(s) {
+          s.classList.toggle('active', parseInt(s.dataset.value) <= selectedRating);
+        });
+      });
+      star.addEventListener('click', function() {
+        selectedRating = parseInt(this.dataset.value);
+        stars.forEach(function(s) {
+          s.classList.toggle('active', parseInt(s.dataset.value) <= selectedRating);
+        });
+      });
+      star.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectedRating = parseInt(this.dataset.value);
+          stars.forEach(function(s) {
+            s.classList.toggle('active', parseInt(s.dataset.value) <= selectedRating);
+          });
+        }
+      });
+    });
+
+    // ── Feedback Form ──────────────────────────────────────────
+    document.getElementById('feedback-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      var success = document.getElementById('feedback-success');
+      success.style.display = 'block';
+      success.style.opacity = '0';
+      success.style.transition = 'opacity 0.4s ease';
+      setTimeout(function() { success.style.opacity = '1'; }, 10);
+    });
+
+    // ── Smooth scroll for hero arrow ───────────────────────────
+    document.querySelector('.hero-scroll-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('how-it-works').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
